@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday.exe | Initialization</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --bg: #0b090a;
+            --text: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #terminal {
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            background-color: var(--primary);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        #final-message {
+            display: none;
+            text-align: center;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .heart {
+            color: var(--primary);
+            font-size: 5rem;
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="terminal">
+        <div id="output"></div>
+        <span class="cursor">&nbsp;</span>
+    </div>
+
+    <div id="final-message">
+        <div class="heart">❤️</div>
+        <h1>Happy Birthday, wabbu!</h1>
+        <p>You are the most beautiful 'feature' in my life.</p>
+        <p style="color: #ff4d6d;">status: 0 errors, 100% love detected.</p>
+    </div>
+
+    <script>
+        const lines = [
+            "> initializing romance.sys...",
+            "> loading memories...",
+            "> checking compatibility... 100%",
+            "> searching for the perfect girl...",
+            "> match found: [Her Name]",
+            "> deploying birthday_wishes.sh...",
+            "> success! system rebooting in love mode..."
+        ];
+
+        const output = document.getElementById('output');
+        let lineIdx = 0;
+
+        function typeLine() {
+            if (lineIdx < lines.length) {
+                let p = document.createElement('p');
+                p.textContent = lines[lineIdx];
+                output.appendChild(p);
+                lineIdx++;
+                setTimeout(typeLine, 800);
+            } else {
+                setTimeout(() => {
+                    document.getElementById('terminal').style.display = 'none';
+                    document.getElementById('final-message').style.display = 'block';
+                    document.body.style.backgroundColor = "#1a1a1a";
+                }, 1500);
+            }
+        }
+
+        typeLine();
+    </script>
+</body>
+</html>
