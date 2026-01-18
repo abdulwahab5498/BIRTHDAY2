@@ -3,105 +3,249 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Birthday.exe | Initialization</title>
+    <title>Happy Birthday My King 👑</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
     <style>
-        :root {
-            --primary: #ff4d6d;
-            --bg: #0b090a;
-            --text: #ffffff;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: 'Courier New', Courier, monospace;
+            background-color: #050505;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Glowing Border --- */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            border: 4px solid #ff4d6d;
+            box-shadow: inset 0 0 15px #ff4d6d, 0 0 15px #ff4d6d;
+            z-index: 1000;
+            pointer-events: none;
+            animation: borderPulse 2s infinite;
+        }
+
+        @keyframes borderPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #ff4d6d; border-radius: 10px; }
+
+        /* --- Sections Style --- */
+        section {
+            min-height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
-            overflow: hidden;
+            padding: 50px 20px;
+            position: relative;
         }
 
-        #terminal {
-            width: 80%;
-            max-width: 600px;
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('cover.jpg'); /* Background Image */
+            background-size: cover;
+            background-attachment: fixed;
         }
 
-        .cursor {
-            display: inline-block;
-            width: 10px;
-            background-color: var(--primary);
-            animation: blink 1s infinite;
-        }
-
-        @keyframes blink { 50% { opacity: 0; } }
-
-        #final-message {
-            display: none;
-            text-align: center;
-            animation: fadeIn 2s ease-in;
-        }
-
-        .heart {
-            color: var(--primary);
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
             font-size: 5rem;
-            animation: beat 1s infinite;
+            color: #ff4d6d;
+            text-shadow: 0 0 20px #ff4d6d;
+            margin-bottom: 10px;
         }
 
-        @keyframes beat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
+        .typewriter {
+            font-size: 1.5rem;
+            border-right: 3px solid #ff4d6d;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            animation: typing 3.5s steps(30, end) forwards, blink 0.8s infinite;
         }
 
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink { 50% { border-color: transparent } }
+
+        /* --- Album Section --- */
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 90%;
+            max-width: 1200px;
+        }
+
+        .photo-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            border: 2px solid #333;
+            transition: 0.5s;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.1);
+            filter: brightness(0.7);
+        }
+
+        .photo-card:hover {
+            border-color: #ff4d6d;
+            box-shadow: 0 0 30px #ff4d6d;
+        }
+
+        /* --- Proposal Section --- */
+        .proposal-box {
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #ff4d6d;
+            text-align: center;
+        }
+
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #yesBtn { background: #ff4d6d; color: white; box-shadow: 0 0 15px #ff4d6d; }
+        #noBtn { background: #444; color: white; position: relative; }
+
+        /* --- Floating Hearts --- */
+        .heart {
+            position: fixed;
+            top: -10%;
+            color: #ff4d6d;
+            user-select: none;
+            pointer-events: none;
+            z-index: 100;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1001;
+            background: rgba(255, 77, 109, 0.2);
+            padding: 10px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
     </style>
 </head>
 <body>
 
-    <div id="terminal">
-        <div id="output"></div>
-        <span class="cursor">&nbsp;</span>
+    <div class="music-player">
+        <audio id="mySong" loop>
+            <source src="song.mp3" type="audio/mpeg">
+        </audio>
+        <button onclick="toggleMusic()" style="background:none; border:none; color:white; cursor:pointer;">🎵 Play/Pause Music</button>
     </div>
 
-    <div id="final-message">
-        <div class="heart">❤️</div>
-        <h1>Happy Birthday, wabbu!</h1>
-        <p>You are the most beautiful 'feature' in my life.</p>
-        <p style="color: #ff4d6d;">status: 0 errors, 100% love detected.</p>
-    </div>
+    <section class="hero">
+        <h1>Happy Birthday Wabbu!</h1>
+        <div class="typewriter">You're the most beautiful person I know...</div>
+        <p style="margin-top: 20px;">Scroll down to see our journey ❤️</p>
+    </section>
+
+    <section id="gallery">
+        <h2 style="margin-bottom: 40px; font-size: 2.5rem; color: #ff4d6d;">Our Best Memories</h2>
+        <div class="album-grid">
+            <div class="photo-card"><img src="photo1.jpg" alt="Memory 1"></div>
+            <div class="photo-card"><img src="photo2.jpg" alt="Memory 2"></div>
+            <div class="photo-card"><img src="photo3.jpg" alt="Memory 3"></div>
+            <div class="photo-card"><img src="photo4.jpg" alt="Memory 4"></div>
+        </div>
+    </section>
+
+    <section>
+        <div class="proposal-box">
+            <h2 style="font-family: 'Dancing Script', cursive; font-size: 3rem; margin-bottom: 10px;">A Special Question...</h2>
+            <p>I want to spend every single birthday of my life with you.</p>
+            <h3 style="margin-top: 20px; color: #ff4d6d;">Will you be my forever?</h3>
+            
+            <div class="btn-container">
+                <button id="yesBtn" class="btn" onclick="celebrate()">YES!</button>
+                <button id="noBtn" class="btn" onmouseover="moveNo()">No</button>
+            </div>
+        </div>
+    </section>
 
     <script>
-        const lines = [
-            "> initializing romance.sys...",
-            "> loading memories...",
-            "> checking compatibility... 100%",
-            "> searching for the perfect girl...",
-            "> match found: [Her Name]",
-            "> deploying birthday_wishes.sh...",
-            "> success! system rebooting in love mode..."
-        ];
-
-        const output = document.getElementById('output');
-        let lineIdx = 0;
-
-        function typeLine() {
-            if (lineIdx < lines.length) {
-                let p = document.createElement('p');
-                p.textContent = lines[lineIdx];
-                output.appendChild(p);
-                lineIdx++;
-                setTimeout(typeLine, 800);
-            } else {
-                setTimeout(() => {
-                    document.getElementById('terminal').style.display = 'none';
-                    document.getElementById('final-message').style.display = 'block';
-                    document.body.style.backgroundColor = "#1a1a1a";
-                }, 1500);
-            }
+        // 1. Music Control
+        const song = document.getElementById('mySong');
+        function toggleMusic() {
+            return song.paused ? song.play() : song.pause();
         }
 
-        typeLine();
+        // 2. Floating Hearts Animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 200);
+
+        // 3. The "Running" No Button
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // 4. Success Message
+        function celebrate() {
+            document.body.innerHTML = `
+                <div style="height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; background:#000;">
+                    <h1 style="font-size:4rem; color:#ff4d6d; font-family:'Dancing Script';">I Knew You'd Say Yes! 💍</h1>
+                    <p style="font-size:1.5rem; margin-top:20px;">Every second I spent coding this was worth it for you.</p>
+                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG5zN25zN25zN25z/l4pTdcifP_FNFJa1i/giphy.gif" style="margin-top:30px; border-radius:15px; width:300px;">
+                </div>
+            `;
+            createFireworks();
+        }
     </script>
 </body>
 </html>
